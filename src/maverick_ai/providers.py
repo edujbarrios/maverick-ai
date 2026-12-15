@@ -31,8 +31,10 @@ class OpenAIBackend:
         self.model = model
         self.max_tokens = max_tokens
         self.json_mode = json_mode
+        self.last_usage: dict[str, int] | None = None
 
     def __call__(self, request: StageRequest) -> str:
+        self.last_usage = None
         manifest = [{"id": i, "kind": item.kind,
                      **({"text": item.value} if item.kind == "text" else {})}
                     for i, item in enumerate(request.inputs, 1)]
@@ -57,6 +59,11 @@ class OpenAIBackend:
             messages=[{"role": "system", "content": request.system_prompt},
                       {"role": "user", "content": user_content}], **options,
         )
+        usage = getattr(response, "usage", None)
+        if usage is not None:
+            measured = {key: getattr(usage, key, None) for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
+            if all(type(value) is int and value >= 0 for value in measured.values()):
+                self.last_usage = measured
         output = response.choices[0].message.content
         if not output:
             raise ValueError("Provider returned no stage content")

@@ -18,7 +18,7 @@ def install_skill(agent: str, workspace: Path) -> Path:
         if path.is_symlink():
             raise ValueError("Refusing symlink in skill destination")
     target.mkdir(parents=True, exist_ok=False)
-    text = files("maverick_ai").joinpath("resources", "SKILL.md").read_text(encoding="utf-8")
+    text = files("maverick_ai").joinpath("resources").joinpath("SKILL.md").read_text(encoding="utf-8")
     with (target / "SKILL.md").open("x", encoding="utf-8") as stream:
         stream.write(text)
     return target

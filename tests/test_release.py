@@ -86,7 +86,7 @@ class ReleaseTests(unittest.TestCase):
             for agent in ("codex", "claude-code", "gemini"):
                 target = install_skill(agent, root)
                 self.assertEqual((target / "SKILL.md").read_text(),
-                                 files("maverick_ai").joinpath("resources", "SKILL.md").read_text())
+                                 files("maverick_ai").joinpath("resources").joinpath("SKILL.md").read_text())
                 with self.assertRaises(FileExistsError):
                     install_skill(agent, root)
         request = next_stage("Analyze", [{"kind": "text", "value": "report"}])
@@ -97,4 +97,4 @@ class ReleaseTests(unittest.TestCase):
         for local, bundled in (("skills/maverick-ai/SKILL.md", "SKILL.md"),
                                ("capabilities.json", "capabilities.json")):
             self.assertEqual((root / local).read_bytes(),
-                             files("maverick_ai").joinpath("resources", bundled).read_bytes())
+                             files("maverick_ai").joinpath("resources").joinpath(bundled).read_bytes())

@@ -3,8 +3,8 @@
 **Lightweight cognitive processing for AI agents.**
 
 [![CI](https://github.com/edujbarrios/maverick-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/edujbarrios/maverick-ai/actions/workflows/ci.yml)
-[![MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](https://github.com/edujbarrios/maverick-ai/blob/main/LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/edujbarrios/maverick-ai/blob/main/pyproject.toml)
 
 **Perceive → Interpret → Critique → Refine**
 
@@ -21,7 +21,7 @@ Use MAVERICK when a task needs:
 
 Skip simple tasks that do not benefit from multiple passes. Prefer native mode if you can inspect the evidence yourself. No separate model API key is required.
 
-**Agent entry points:** [SKILL.md](skills/maverick-ai/SKILL.md) · [capabilities.json](capabilities.json) · [llms.txt](llms.txt) · [AGENTS.md](AGENTS.md)
+**Agent entry points:** [SKILL.md](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md) · [capabilities.json](https://github.com/edujbarrios/maverick-ai/blob/main/capabilities.json) · [llms.txt](https://github.com/edujbarrios/maverick-ai/blob/main/llms.txt) · [AGENTS.md](https://github.com/edujbarrios/maverick-ai/blob/main/AGENTS.md)
 
 ## Install from source
 
@@ -50,7 +50,7 @@ maverick-ai step --session analysis.json --response response.json
 maverick-ai result --session analysis.json
 ```
 
-Perform each returned role with your own model, submit the actual JSON stage record, and repeat until type=result. Use `--text` or `--text-file` for text. The local session manages history; the agent performs inference. See the [skill](skills/maverick-ai/SKILL.md) for the exact response format.
+Perform each returned role with your own model, submit the actual JSON stage record, and repeat until type=result. Use `--text` or `--text-file` for text. The local session manages history; the agent performs inference. See the [skill](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md) for the exact response format.
 
 ## Python API (optional external model)
 
@@ -69,7 +69,7 @@ result = Cognition(OpenAIBackend(os.environ["MAVERICK_MODEL"])).process(
 print(result.to_dict())
 ```
 
-Set OPENAI_API_KEY securely and choose a compatible model. Custom callable backends, independent stage models, stateless CLI and optional MCP are documented in [Usage](docs/usage.md).
+Set OPENAI_API_KEY securely and choose a compatible model. Custom callable backends, independent stage models, stateless CLI and optional MCP are documented in [Usage](https://github.com/edujbarrios/maverick-ai/blob/main/docs/usage.md).
 
 ## Why a cognitive loop?
 
@@ -80,10 +80,10 @@ Set OPENAI_API_KEY securely and choose a compatible model. Custom callable backe
 | Critique | Reinspect original evidence for omissions, errors and uncertainty. |
 | Refinement | Revise the interpretation and report remaining uncertainty. |
 
-Human visual perception involves interactions between attention, object recognition, spatial organization and interpretation ([Henderson & Hollingworth, 1999](https://doi.org/10.1146/annurev.psych.50.1.243); [Palmer, 1999](https://mitpress.mit.edu/9780262161831/vision-science/)). MAVERICK operationalizes that inspiration as four cooperating roles, each with access to the original evidence, optionally repeating the loop. VLM concept association biases ([Tang et al., 2023](https://doi.org/10.48550/arXiv.2212.12043)) and spatial reasoning limitations ([Kamath et al., 2023](https://doi.org/10.18653/v1/2023.emnlp-main.568)) motivate critique and revision. This is a computational analogy, not a literal model of the brain or proof of improved accuracy. See [scientific foundation and references](docs/cognition.md).
+Human visual perception involves interactions between attention, object recognition, spatial organization and interpretation ([Henderson & Hollingworth, 1999](https://doi.org/10.1146/annurev.psych.50.1.243); [Palmer, 1999](https://mitpress.mit.edu/9780262161831/vision-science/)). MAVERICK operationalizes that inspiration as four cooperating roles, each with access to the original evidence, optionally repeating the loop. VLM concept association biases ([Tang et al., 2023](https://doi.org/10.18653/v1/2023.emnlp-main.886)) and spatial reasoning limitations ([Kamath et al., 2023](https://doi.org/10.18653/v1/2023.emnlp-main.568)) motivate critique and revision. This is a computational analogy, not a literal model of the brain or proof of improved accuracy. See [scientific foundation and references](https://github.com/edujbarrios/maverick-ai/blob/main/docs/cognition.md).
 
 ## Limits and links
 
-PNG/JPEG/WebP and UTF-8 text; no audio, video or native PDF ingestion. One round by default, up to three. Outputs are fallible model-generated summaries, not verified facts. Native mode makes no network calls; external mode sends evidence to the authorized provider. Local sessions contain potentially sensitive data. See [security](SECURITY.md), [evaluation](benchmarks/README.md), [contributing](CONTRIBUTING.md) and [citation](CITATION.cff).
+PNG/JPEG/WebP and UTF-8 text; no audio, video or native PDF ingestion. One round by default, up to three. Outputs are fallible model-generated summaries, not verified facts. Native mode makes no network calls; external mode sends evidence to the authorized provider. Local sessions contain potentially sensitive data. See [security](https://github.com/edujbarrios/maverick-ai/blob/main/SECURITY.md), [evaluation](https://github.com/edujbarrios/maverick-ai/blob/main/benchmarks/README.md), [contributing](https://github.com/edujbarrios/maverick-ai/blob/main/CONTRIBUTING.md) and [citation](https://github.com/edujbarrios/maverick-ai/blob/main/CITATION.cff).
 
-Created by **Eduardo J. Barrios** · [MPL-2.0](LICENSE) · [Research provenance](NOTICE) · [Issues and integration feedback](https://github.com/edujbarrios/maverick-ai/issues)
+Created by **Eduardo J. Barrios** · [MPL-2.0](https://github.com/edujbarrios/maverick-ai/blob/main/LICENSE) · [Research provenance](https://github.com/edujbarrios/maverick-ai/blob/main/NOTICE) · [Issues and integration feedback](https://github.com/edujbarrios/maverick-ai/issues)

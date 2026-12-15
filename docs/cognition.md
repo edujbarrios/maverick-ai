@@ -36,6 +36,6 @@ Modern vision-language models also have limitations. Tang, Yamada et al. (2023) 
 
 1. Henderson, J. M., & Hollingworth, A. (1999). High-level scene perception. *Annual Review of Psychology*, 50, 243–271. [DOI](https://doi.org/10.1146/annurev.psych.50.1.243).
 2. Palmer, S. E. (1999). *Vision Science: Photons to Phenomenology*. MIT Press. [Publisher](https://mitpress.mit.edu/9780262161831/vision-science/).
-3. Tang, Y., Yamada, Y., Zhang, Y., & Yildirim, I. (2023). When are Lemons Purple? The Concept Association Bias of Vision-Language Models. *EMNLP 2023*. [Published paper](https://aclanthology.org/2023.emnlp-main.886/); [arXiv version cited by maverick-oss](https://doi.org/10.48550/arXiv.2212.12043).
+3. Tang, Y., Yamada, Y., Zhang, Y., & Yildirim, I. (2023). When are Lemons Purple? The Concept Association Bias of Vision-Language Models. *EMNLP 2023*. [Published paper](https://aclanthology.org/2023.emnlp-main.886/); [2024 revised arXiv version cited by maverick-oss (Yamada et al.)](https://doi.org/10.48550/arXiv.2212.12043).
 4. Kamath, A., Hessel, J., & Chang, K.-W. (2023). What's “up” with vision-language models? Investigating their struggle with spatial reasoning. *EMNLP 2023*. [DOI](https://doi.org/10.18653/v1/2023.emnlp-main.568).
 

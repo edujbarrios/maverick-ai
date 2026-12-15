@@ -14,7 +14,8 @@ from maverick_ai import Cognition, Evidence, OpenAIBackend
 class ProviderTests(unittest.TestCase):
     def test_multimodal_message_and_no_path_leak(self):
         call = Mock(return_value=SimpleNamespace(choices=[SimpleNamespace(
-            message=SimpleNamespace(content='{"content":"ok","uncertainties":[]}'))]))
+            message=SimpleNamespace(content='{"content":"ok","uncertainties":[]}'))],
+            usage=SimpleNamespace(prompt_tokens=20, completion_tokens=5, total_tokens=25)))
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=call)))
         with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=Mock(return_value=client))}):
             backend = OpenAIBackend("test", api_key="test-key")
@@ -30,3 +31,4 @@ class ProviderTests(unittest.TestCase):
                 self.assertTrue(content[-1]["image_url"]["url"].startswith("data:image/png;base64,"))
                 self.assertNotIn(str(image), json.dumps(messages))
                 self.assertEqual(result.output, "ok")
+                self.assertEqual(backend.last_usage, {"prompt_tokens": 20, "completion_tokens": 5, "total_tokens": 25})

@@ -13,9 +13,11 @@ This sends the generated test evidence to that model and incurs API cost.
 Three conditions use the same model: a single direct call, four generic
 revision calls (same maximum output tokens per call as the loop, not a
 guarantee of equal actual tokens), and MAVERICK's four cognitive stages.
-All final answers are exact-match labels. The runner reports per-case
-correctness, elapsed wall time and requested call budgets; it does not
-estimate tokens or cost without measured provider usage. No credentials are
+All final answers are exact-match labels. The runner reports per-case correctness, elapsed wall time, call budgets and
+actual token usage when returned by the provider. Optionally supply both
+--input-usd-per-million and --output-usd-per-million to estimate costs from
+those measurements; estimates omit discounts, cache pricing and other fees.
+Missing measurements remain null. No credentials are
 needed to run `python benchmarks/run.py --fixtures-only` for local checks.
 For a paper, expand to independently annotated datasets, repeat trials,
 measure actual token usage, blind evaluation where applicable, and report
