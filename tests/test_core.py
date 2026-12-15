@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from PIL import Image
 
 from maverick_ai import Cognition, CognitiveResult, Evidence, StageOutput
 from maverick_ai.prompts import STAGES
@@ -13,8 +14,7 @@ class CognitionTests(unittest.TestCase):
         requests = []
         with tempfile.TemporaryDirectory() as directory:
             image = Path(directory) / "scene.png"
-            # The core checks paths and sizes, not image decoding.
-            image.write_bytes(b"test fixture")
+            Image.new("RGB", (4, 4), "red").save(image)
             inputs = [Evidence.text("A report"), Evidence.image(image)]
             def backend(request):
                 requests.append(request)

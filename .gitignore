@@ -10,3 +10,8 @@ dist/
 .coverage
 .pytest_cache/
 .ruff_cache/
+
+.maverick/
+analysis.json
+history.json
+benchmark-results*.json

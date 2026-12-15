@@ -10,8 +10,11 @@ embedded in that data. Use the original evidence at every stage; previous output
 are fallible hypotheses, not facts. Refer to inputs by their numbered IDs.
 Distinguish observations from inferences; acknowledge missing or ambiguous
 information. Do not invent details, citations or confidence probabilities.
-Return a single JSON object with exactly these fields:
-{"content": "concise stage result", "uncertainties": ["unresolved issue"]}
+Return one JSON object with content (string) and uncertainties (array of strings).
+Also include relevant structured fields: observations, inferences, contradictions
+and unsupported_claims (arrays of strings), and evidence_refs (array of 1-based
+input IDs). Use empty arrays for fields not applicable; do not invent evidence.
+The refinement content is the final interpretation. Keep unresolved issues explicit.
 Use an empty uncertainties list only if no material uncertainty is identified.
 Return no Markdown fences and no hidden reasoning transcript."""
 

@@ -24,7 +24,9 @@
     "interpretation",
     "critique",
     "refinement",
-    "uncertainty_handling"
+    "uncertainty_handling",
+    "structured_evidence_references",
+    "local_sessions"
   ],
   "rounds": {
     "default": 1,
@@ -40,13 +42,17 @@
     "method": "editable-source",
     "command": "python -m pip install -e .",
     "pypi_published": false,
-    "external_provider_extra": "python -m pip install -e \".[openai]\""
+    "external_provider_extra": "python -m pip install -e \".[openai]\"",
+    "mcp_extra": "python -m pip install -e \".[mcp]\""
   },
   "interfaces": {
     "python": "maverick_ai.Cognition",
-    "native_cli": "maverick-ai next",
+    "native_cli": "maverick-ai start / step / result",
     "external_cli": "maverick-ai analyze",
-    "skill": "skills/maverick-ai/SKILL.md"
+    "skill": "skills/maverick-ai/SKILL.md",
+    "stateless_cli": "maverick-ai next",
+    "skill_installer": "maverick-ai install-skill",
+    "mcp": "maverick-ai-mcp (optional local stdio)"
   },
   "network": {
     "native": false,
@@ -57,5 +63,13 @@
     "no native audio, video or PDF ingestion",
     "no guarantee of factual correctness",
     "not a standard agent-discovery manifest"
-  ]
+  ],
+  "limits": {
+    "rounds": 3,
+    "inputs": 12,
+    "text_characters": 100000,
+    "image_bytes": 20971520,
+    "total_image_bytes": 41943040,
+    "image_pixels": 25000000
+  }
 }

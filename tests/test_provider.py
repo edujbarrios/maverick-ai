@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from PIL import Image
 from types import SimpleNamespace
 from unittest.mock import patch, Mock
 
@@ -19,7 +20,7 @@ class ProviderTests(unittest.TestCase):
             backend = OpenAIBackend("test", api_key="test-key")
             with tempfile.TemporaryDirectory() as directory:
                 image = Path(directory) / "scene.png"
-                image.write_bytes(b"test")
+                Image.new("RGB", (4, 4), "red").save(image)
                 result = Cognition(backend).process(
                     inputs=[Evidence.image(image), Evidence.text("report")], task="Analyze")
                 self.assertEqual(call.call_count, 4)
