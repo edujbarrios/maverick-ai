@@ -46,3 +46,16 @@ jobs:
         run: |
           python -m pip install -e ".[mcp]"
           python -c "from mcp.server.fastmcp import FastMCP; from maverick_ai.mcp_server import next_stage; m = FastMCP('test'); m.tool(name='maverick_next')(next_stage)"
+      - name: Check PyPI name (read-only; no publication)
+        run: |
+          python - <<'PY'
+          import urllib.request
+          import urllib.error
+          try:
+              with urllib.request.urlopen("https://pypi.org/pypi/maverick-ai/json", timeout=10) as response:
+                  print("PyPI name status:", response.status, "(project exists)")
+          except urllib.error.HTTPError as error:
+              print("PyPI name status:", error.code, "(not publicly listed; availability not guaranteed)" if error.code == 404 else "(unknown)")
+          except OSError:
+              print("PyPI name status: could not verify")
+          PY

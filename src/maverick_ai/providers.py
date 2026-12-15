@@ -61,8 +61,12 @@ class OpenAIBackend:
         )
         usage = getattr(response, "usage", None)
         if usage is not None:
-            measured = {key: getattr(usage, key, None) for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
-            if all(type(value) is int and value >= 0 for value in measured.values()):
+            measured: dict[str, int] = {}
+            for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                value = getattr(usage, key, None)
+                if type(value) is int and value >= 0:
+                    measured[key] = value
+            if len(measured) == 3:
                 self.last_usage = measured
         output = response.choices[0].message.content
         if not output:
