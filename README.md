@@ -157,7 +157,24 @@ Modern vision-language models also have limitations. Tang, Yamada et al. (2023) 
 | [llms.txt](llms.txt) | Lightweight documentation index |
 | [capabilities.json](capabilities.json) | Project-specific machine-readable capability manifest |
 
-The skill uses YAML name and description metadata. To make it discoverable outside this repository, install or copy the skill directory to a location supported by your agent runtime according to its documentation, with user approval. The Python package and skill are separate installations. These files improve discoverability but do not cause arbitrary agents to find or automatically install the library. Named agents are intended integration targets, not official partnerships or verified integrations.
+The skill uses YAML name and description metadata. To enable discovery in another workspace, first install the Python library from its local checkout as described above. Then copy the entire `skills/maverick-ai/` directory into a supported location in the target workspace, with user approval:
+
+| Agent | Project skill destination | Runtime documentation |
+| --- | --- | --- |
+| Codex | `.agents/skills/maverick-ai/` | [Codex skill discovery](https://developers.openai.com/blog/skills-agents-sdk) |
+| Claude Code | `.claude/skills/maverick-ai/` | [Claude Code skills](https://code.claude.com/docs/en/skills) |
+| Gemini CLI | `.agents/skills/maverick-ai/` or `.gemini/skills/maverick-ai/` | [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+
+For example, from your target workspace on a POSIX shell, set `MAVERICK_CHECKOUT` to the absolute path of your existing clone, then choose the relevant destination (do not overwrite existing skills):
+
+```bash
+mkdir -p .agents/skills
+test ! -e .agents/skills/maverick-ai && cp -R "$MAVERICK_CHECKOUT/skills/maverick-ai" .agents/skills/
+```
+
+For Claude Code, use `.claude/skills` in place of `.agents/skills`. Start or refresh the agent session according to its runtime documentation. Make sure the editable installation is available in the agent's Python environment. Try asking: "Use the maverick-ai skill to analyze this screenshot and distinguish visible evidence from assumptions."
+
+The Python package and skill are separate installations. These files improve discoverability but do not cause arbitrary agents to find or automatically install the library. Named agents are intended integration targets, not official partnerships or verified integrations.
 
 ## Scope, safety and limitations
 
