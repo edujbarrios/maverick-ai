@@ -57,6 +57,7 @@ jobs:
       - name: Audit resolved runtime dependencies
         run: |
           python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install --upgrade pip
           "$RUNNER_TEMP/audit/bin/python" -m pip install ".[openai,mcp]"
           "$RUNNER_TEMP/audit/bin/python" -m pip check
           "$RUNNER_TEMP/audit/bin/python" -m pip uninstall -y maverick-ai
