@@ -8,7 +8,11 @@
 
 **Perceive → Interpret → Critique → Refine**
 
-An open-source Python library for AI agents that need structured, evidence-grounded analysis of **images, text or both**. Built for Codex, Claude Code, Gemini CLI and custom agents. A standalone extension of Eduardo J. Barrios's [maverick-oss](https://github.com/edujbarrios/maverick-oss) MSc research.
+An open-source Python library for AI agents that need structured, evidence-grounded analysis of **images, text or both**. Built for Codex, Claude Code, Gemini CLI and custom agents.
+
+**Inspired by scientific research on human cognition and visual perception**, MAVERICK implements a four-stage cognitive loop in which agents identify evidence, construct interpretations, critically reassess them and refine their conclusions. Its design draws on studies of human scene perception ([Henderson & Hollingworth, 1999](https://doi.org/10.1146/annurev.psych.50.1.243)) and visual cognition ([Palmer, 1999](https://mitpress.mit.edu/9780262161831/vision-science/)). The critique and refinement stages are further motivated by documented limitations of vision-language models in concept association ([Yamada et al., 2024](https://doi.org/10.48550/arXiv.2212.12043)) and spatial reasoning ([Kamath et al., 2023](https://doi.org/10.18653/v1/2023.emnlp-main.568)).
+
+MAVERICK AI is a standalone extension of Eduardo J. Barrios's [maverick-oss](https://github.com/edujbarrios/maverick-oss), originally developed as part of an MSc thesis in Artificial Intelligence.
 
 ## For AI agents
 
