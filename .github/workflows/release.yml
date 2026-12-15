@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/release-0.1.0"
+      - ".github/release-0.1.1"
   workflow_dispatch:
     inputs:
       version:
@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Verify authorized version
         env:
-          REQUESTED_VERSION: ${{ inputs.version || '0.1.0' }}
+          REQUESTED_VERSION: ${{ inputs.version || '0.1.1' }}
         run: |
           python - <<'PY'
           import os, tomllib

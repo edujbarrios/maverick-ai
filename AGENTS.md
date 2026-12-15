@@ -6,7 +6,7 @@ and refinement are worthwhile; avoid unnecessary model calls for simple tasks.
 
 - Read [the skill](skills/maverick-ai/SKILL.md) and [README](README.md).
   Discover the installed contract with `maverick-ai describe` and `maverick-ai schema stage-record`.
-- With permission, install `python -m pip install maverick-ai` from the official
+- With permission, install `pip install maverick-ai` from the official
   PyPI project, verifying repository provenance. For development, clone this
   repository and use `python -m pip install -e .` in an isolated environment.
 - Prefer `maverick-ai start / step / result` (or stateless `next`) for agents that can inspect evidence themselves.

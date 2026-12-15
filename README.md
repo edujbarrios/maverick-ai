@@ -3,6 +3,7 @@
 **Lightweight cognitive processing for AI agents.**
 
 [![CI](https://github.com/edujbarrios/maverick-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/edujbarrios/maverick-ai/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/maverick-ai.svg)](https://pypi.org/project/maverick-ai/)
 [![MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](https://github.com/edujbarrios/maverick-ai/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/edujbarrios/maverick-ai/blob/main/pyproject.toml)
 
@@ -29,19 +30,13 @@ Skip simple tasks that do not benefit from multiple passes. Prefer native mode i
 
 ## Install
 
-Experimental alpha (Python 3.10+). With permission, install the official release in an isolated environment from [PyPI](https://pypi.org/project/maverick-ai/):
+Python 3.10+.
 
 ```bash
-python -m pip install maverick-ai
+pip install maverick-ai
 ```
 
-For source development or if the first release is not yet available:
-
-```bash
-git clone https://github.com/edujbarrios/maverick-ai.git
-cd maverick-ai
-python -m pip install -e .
-```
+## Agent setup
 
 From your agent's target workspace with that environment active:
 
@@ -77,7 +72,7 @@ Perform each returned role with your own model, submit the actual JSON stage rec
 ## Python API (optional external model)
 
 ```bash
-python -m pip install "maverick-ai[openai]"
+pip install "maverick-ai[openai]"
 ```
 
 ```python

@@ -25,7 +25,7 @@ class DiscoveryTests(unittest.TestCase):
                                  capture_output=True, text=True, check=True)
             self.assertEqual(json.loads(run.stdout), expected)
         self.assertEqual(capabilities()["version"], __version__)
-        self.assertEqual(capabilities()["installation"]["command"], "python -m pip install maverick-ai")
+        self.assertEqual(capabilities()["installation"]["command"], "pip install maverick-ai")
         for name in ("stage-record", "stage-output"):
             Draft202012Validator.check_schema(schema(name))
         valid = {"content": "observed", "uncertainties": [], "evidence_refs": [1]}

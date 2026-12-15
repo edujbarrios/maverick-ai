@@ -20,7 +20,7 @@
 The separate release.yml workflow uses Trusted Publishing. Configure PyPI with
 owner edujbarrios, repository maverick-ai, workflow release.yml and environment
 pypi (or leave environment unrestricted on PyPI). CI never uploads.
-The first release is triggered only by the explicit .github/release-0.1.0 marker.
+The authorized 0.1.1 release uses the explicit .github/release-0.1.1 marker.
 For subsequent authorized releases update version metadata and run Release to
 PyPI manually from main, specifying the exact version. Never reuse a released
 version. Verify the public PyPI release and install it in a fresh environment.

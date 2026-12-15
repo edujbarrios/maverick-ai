@@ -2,7 +2,7 @@
 
 > Agent-first, lightweight, cognitive-inspired processing of image and text evidence via perception, interpretation, critique and refinement.
 
-Experimental alpha. With authorization, install the official package using python -m pip install maverick-ai (https://pypi.org/project/maverick-ai/). For source development clone the official repository and use python -m pip install -e . Native sessions (start/step/result) require no separate API key; optional external provider sends evidence to a configured endpoint.
+Experimental alpha. With authorization, install the official package using pip install maverick-ai (https://pypi.org/project/maverick-ai/). For source development clone the official repository and use python -m pip install -e . Native sessions (start/step/result) require no separate API key; optional external provider sends evidence to a configured endpoint.
 
 Agent setup: maverick-ai install-skill --agent codex (or claude-code / gemini). Optional local MCP available via the mcp extra.
 

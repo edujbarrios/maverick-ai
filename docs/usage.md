@@ -3,7 +3,7 @@
 Install the official alpha from PyPI in an isolated Python environment:
 
 ```bash
-python -m pip install maverick-ai
+pip install maverick-ai
 ```
 
 ### Editable source installation
@@ -61,7 +61,7 @@ The CLI does not access the host model automatically. The host agent must perfor
 Install the optional provider adapter:
 
 ```bash
-python -m pip install "maverick-ai[openai]"
+pip install "maverick-ai[openai]"
 ```
 
 Set `OPENAI_API_KEY` securely in your environment; optionally configure `OPENAI_BASE_URL` for an OpenAI-compatible endpoint. Choose a model that supports the input modalities. Never commit credentials.
@@ -127,7 +127,7 @@ Use --workspace PATH to select a different existing workspace. The command refus
 ## Optional MCP (local stdio)
 
 ```bash
-python -m pip install "maverick-ai[mcp]"
+pip install "maverick-ai[mcp]"
 maverick-ai-mcp
 ```
 

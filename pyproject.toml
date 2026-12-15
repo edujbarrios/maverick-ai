@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maverick-ai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight cognitive processing for AI agents: image analysis, text analysis and multimodal reasoning."
 readme = "README.md"
 requires-python = ">=3.10"
