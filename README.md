@@ -42,6 +42,18 @@ maverick-ai install-skill --agent codex
 
 Reload the agent if required by its runtime. Ask it to use the maverick-ai skill to analyze a screenshot or text. Skill discovery requires installation; it is not automatic Internet discovery.
 
+### Machine-readable discovery
+
+Agents can inspect the installed package without reading the full repository or calling a model:
+
+```bash
+maverick-ai describe
+maverick-ai schema stage-record
+maverick-ai schema stage-output
+```
+
+These offline commands return JSON metadata and structural JSON Schemas. The engine additionally validates current stage, evidence references and resource limits.
+
 ## Native mode (agent uses its own model)
 
 ```bash
@@ -50,7 +62,7 @@ maverick-ai step --session analysis.json --response response.json
 maverick-ai result --session analysis.json
 ```
 
-Perform each returned role with your own model, submit the actual JSON stage record, and repeat until type=result. Use `--text` or `--text-file` for text. The local session manages history; the agent performs inference. See the [skill](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md) for the exact response format.
+Perform each returned role with your own model, submit the actual JSON stage record, and repeat until type=result. Use `--text` or `--text-file` for text. The local session manages history and detects changed evidence; the agent performs inference. See the [skill](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md) for the exact response format.
 
 ## Python API (optional external model)
 

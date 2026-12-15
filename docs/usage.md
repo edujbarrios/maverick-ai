@@ -94,7 +94,17 @@ maverick-ai step --session analysis.json --response response.json
 maverick-ai result --session analysis.json
 ```
 
-Submit a JSON stage record with round, stage and output (see the stateless example above). Each step returns the next request or the completed result. The library stores evidence, fingerprints and stage history locally. Use a new private file, do not edit it or use concurrent writers, and delete it when no longer needed. Fingerprints detect changes to original images between steps; they are not a security signature. Optional structured output fields: observations, inferences, contradictions, unsupported_claims (string arrays), evidence_refs (one-based IDs). The final result's structured field contains the refinement output, while trace preserves all stages. Missing optional fields remain empty; these are model-generated, not verified evidence.
+Submit a JSON stage record with round, stage and output (see the stateless example above). Each step returns the next request or the completed result. The library stores evidence, fingerprints and stage history locally. Use a new private file in a trusted workspace, do not edit it, and delete it when no longer needed. An exclusive sidecar lock rejects concurrent cooperating writers; if a process crashes, a stale `.SESSION_FILENAME.lock` may remain. Only remove that lock after verifying that no writer is active. The session itself is atomically replaced on successful steps. Symlinked session files are rejected. Fingerprints detect changes to original images between steps; they are not a security signature. Optional structured output fields: observations, inferences, contradictions, unsupported_claims (string arrays), evidence_refs (one-based IDs). The final result's structured field contains the refinement output, while trace preserves all stages. Missing optional fields remain empty; these are model-generated, not verified evidence.
+
+## Machine-readable discovery
+
+```bash
+maverick-ai describe
+maverick-ai schema stage-record
+maverick-ai schema stage-output
+```
+
+These commands work offline and output JSON. A stage-record schema is intended for native `step` responses; a stage-output schema is intended for custom backends. Static schemas describe structure, while the engine also checks the active round/stage, actual input IDs and aggregate size limits. Python callers can use `maverick_ai.discovery.capabilities()` and `maverick_ai.discovery.schema(name)`.
 
 ## Skill installer
 

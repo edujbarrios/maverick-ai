@@ -11,6 +11,7 @@ from pathlib import Path
 from . import __version__
 from .core import Cognition, CognitiveResult, Evidence, MAX_TEXT_CHARS
 from .providers import OpenAIBackend
+from .discovery import SCHEMA_NAMES, capabilities, schema
 from .session import MAX_JSON_BYTES, advance, current, load_json, start
 from .skills import DESTINATIONS, install_skill
 
@@ -37,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="maverick-ai")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("describe", help="Print installed capability manifest as JSON (offline)")
+    contract = sub.add_parser("schema", help="Print JSON Schema for stage responses")
+    contract.add_argument("name", choices=SCHEMA_NAMES, nargs="?", default="stage-record")
     for name in ("next", "analyze", "start"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--task", required=True)
@@ -64,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     skill.add_argument("--workspace", type=Path, default=Path.cwd())
     args = parser.parse_args(argv)
     try:
+        if args.command in ("describe", "schema"):
+            print(json.dumps(capabilities() if args.command == "describe" else schema(args.name), ensure_ascii=False))
+            return 0
         if args.command == "install-skill":
             path = install_skill(args.agent, args.workspace)
             print(json.dumps({"type": "skill-installed", "path": str(path)}))

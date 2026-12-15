@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 from dataclasses import asdict
 from pathlib import Path
 
@@ -20,7 +21,9 @@ class OpenAIBackend:
     def __init__(self, model: str, *, api_key: str | None = None,
                  base_url: str | None = None, timeout: float = 60,
                  max_tokens: int = 1500, json_mode: bool = True) -> None:
-        if not model.strip() or max_tokens < 1 or timeout <= 0:
+        if (not isinstance(model, str) or not model.strip()
+                or type(max_tokens) is not int or max_tokens < 1
+                or not math.isfinite(timeout) or timeout <= 0):
             raise ValueError("Provide a model and positive timeout/max_tokens")
         try:
             from openai import OpenAI
@@ -68,7 +71,12 @@ class OpenAIBackend:
                     measured[key] = value
             if len(measured) == 3:
                 self.last_usage = measured
-        output = response.choices[0].message.content
+        if not response.choices:
+            raise ValueError("Provider returned no choices")
+        choice = response.choices[0]
+        if getattr(choice, "finish_reason", None) in ("length", "content_filter", "tool_calls", "function_call"):
+            raise ValueError("Provider did not finish a complete cognitive response")
+        output = choice.message.content
         if not output:
             raise ValueError("Provider returned no stage content")
         return output

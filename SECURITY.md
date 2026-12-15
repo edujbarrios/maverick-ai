@@ -11,6 +11,9 @@ model outputs are untrusted; no commands are executed from them. Prompt
 separation and output validation mitigate but do not prevent prompt injection.
 Local session files contain raw text, paths and outputs; use a private
 workspace, restrict access and delete files after use. Fingerprints detect
-accidental evidence changes, not malicious tampering or concurrent edits.
+accidental evidence changes, not malicious tampering. Exclusive sidecar locks
+reject concurrent cooperating session writers; use only trusted workspaces.
+A crashed writer can leave a stale lock; see the usage guide. The local MCP
+and CLI are not sandboxes. Do not feed them untrusted filesystem paths.
 Do not run the optional MCP server remotely; it can access local paths that
 the host supplies. Apply host sandboxing and least privilege.

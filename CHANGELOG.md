@@ -7,4 +7,7 @@
 - Bundled agent skill and explicit workspace installer.
 - Decoded-image validation, input/output limits and optional local MCP.
 - Editable and distribution-build CI; offline tests and opt-in benchmark runner.
-- No PyPI release.
+- Offline capability discovery and JSON Schema commands for agents.
+- Atomic bounded session writes, exclusive writer locks and stricter provider completion checks.
+- Repeated benchmark trials and aggregate metrics; expanded offline cases.
+- Cross-platform CI and dependency vulnerability audit; no PyPI release.

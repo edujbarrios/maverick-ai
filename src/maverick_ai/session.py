@@ -5,8 +5,10 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from contextlib import contextmanager
+from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from .core import Cognition, CognitiveResult, Evidence, StageOutput
 
@@ -14,6 +16,8 @@ MAX_JSON_BYTES = 8 * 1024 * 1024
 
 
 def load_json(path: Path) -> Any:
+    if not path.is_file():
+        raise ValueError("JSON input must be a regular file")
     with path.open("rb") as stream:
         raw = stream.read(MAX_JSON_BYTES + 1)
     if len(raw) > MAX_JSON_BYTES:
@@ -21,26 +25,67 @@ def load_json(path: Path) -> Any:
     return json.loads(raw)
 
 
+def _encode(state: dict) -> bytes:
+    raw = json.dumps(state, ensure_ascii=False).encode("utf-8")
+    if len(raw) > MAX_JSON_BYTES:
+        raise ValueError("Session exceeds 8 MiB")
+    return raw
+
+
+def _check_path(path: Path) -> None:
+    if path.is_symlink():
+        raise ValueError("Refusing a symlinked session file")
+
+
 def write_new(path: Path, state: dict) -> None:
-    # Explicit, exclusive creation; mode 0600 on POSIX.
+    raw = _encode(state)
+    _check_path(path)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as stream:
-        json.dump(state, stream, ensure_ascii=False)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
 
 
 def _replace(path: Path, state: dict) -> None:
+    raw = _encode(state)
+    _check_path(path)
     fd, name = tempfile.mkstemp(dir=path.parent, prefix=".maverick-")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(state, stream, ensure_ascii=False)
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(name, path)
     finally:
         if os.path.exists(name):
             os.unlink(name)
 
 
+@contextmanager
+def _writer_lock(path: Path) -> Iterator[None]:
+    # An exclusive sidecar lock prevents cooperating CLI writers from
+    # overwriting one another. A crash may leave a lock; see the usage guide.
+    lock = path.with_name("." + path.name + ".lock")
+    fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        os.close(fd)
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def _request(state: dict):
-    if not isinstance(state, dict) or state.get("schema_version") != 1:
+    required = {"schema_version", "task", "rounds", "inputs", "fingerprints", "history"}
+    if (not isinstance(state, dict) or set(state) != required
+            or type(state.get("schema_version")) is not int
+            or state["schema_version"] != 1
+            or not isinstance(state["inputs"], list)
+            or not isinstance(state["history"], list)):
         raise ValueError("Invalid session schema")
     inputs = [Evidence(**item) for item in state["inputs"]]
     if [item.fingerprint() for item in inputs] != state["fingerprints"]:
@@ -50,32 +95,33 @@ def _request(state: dict):
 
 
 def start(path: Path, *, inputs: list[Evidence], task: str, rounds: int = 1):
-    from dataclasses import asdict
-
     request = Cognition(rounds=rounds).next_step(inputs=inputs, task=task)
     state: dict[str, Any] = {"schema_version": 1, "task": task, "rounds": rounds,
              "inputs": [asdict(item) for item in inputs],
              "fingerprints": [item.fingerprint() for item in inputs], "history": []}
-    write_new(path, state)
+    with _writer_lock(path):
+        write_new(path, state)
     return request
 
 
 def current(path: Path):
+    _check_path(path)
     return _request(load_json(path))
 
 
 def advance(path: Path, response: dict):
-    state = load_json(path)
-    step = _request(state)
-    if isinstance(step, CognitiveResult):
-        raise ValueError("Session already complete")
-    if not isinstance(response, dict) or set(response) != {"round", "stage", "output"}:
-        raise ValueError("Response must contain round, stage and output")
-    if type(response["round"]) is not int or response["round"] != step.round or response["stage"] != step.stage:
-        raise ValueError("Response does not match current round and stage")
-    output = StageOutput.parse(response["output"])
-    from dataclasses import asdict
-    state["history"].append({"round": step.round, "stage": step.stage, "output": asdict(output)})
-    result = _request(state)
-    _replace(path, state)
-    return result
+    with _writer_lock(path):
+        _check_path(path)
+        state = load_json(path)
+        step = _request(state)
+        if isinstance(step, CognitiveResult):
+            raise ValueError("Session already complete")
+        if not isinstance(response, dict) or set(response) != {"round", "stage", "output"}:
+            raise ValueError("Response must contain round, stage and output")
+        if type(response["round"]) is not int or response["round"] != step.round or response["stage"] != step.stage:
+            raise ValueError("Response does not match current round and stage")
+        output = StageOutput.parse(response["output"])
+        state["history"].append({"round": step.round, "stage": step.stage, "output": asdict(output)})
+        result = _request(state)
+        _replace(path, state)
+        return result

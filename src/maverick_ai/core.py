@@ -20,11 +20,14 @@ MAX_INPUTS = 12
 MAX_TOTAL_IMAGE_BYTES = 40 * 1024 * 1024
 MAX_OUTPUT_CHARS = 30_000
 MAX_TASK_CHARS = 10_000
+MAX_STAGE_JSON_CHARS = 1_000_000
 
 
 def read_image(path: Path) -> bytes:
     from PIL import Image, UnidentifiedImageError
 
+    if not path.is_file():
+        raise ValueError('Image must be a regular local file')
     with path.open('rb') as stream:
         data = stream.read(MAX_IMAGE_BYTES + 1)
     if not 0 < len(data) <= MAX_IMAGE_BYTES:
@@ -118,6 +121,8 @@ class StageOutput:
     def parse(cls, raw: str | Mapping | StageOutput) -> StageOutput:
         if isinstance(raw, cls):
             return raw
+        if isinstance(raw, str) and len(raw) > MAX_STAGE_JSON_CHARS:
+            raise ValueError("Stage JSON exceeds size limit")
         data = json.loads(raw) if isinstance(raw, str) else raw
         required = {"content", "uncertainties"}
         optional = {"observations", "inferences", "evidence_refs", "contradictions", "unsupported_claims"}
@@ -255,7 +260,7 @@ class Cognition:
         while True:
             if tuple(item.fingerprint() for item in items) != fingerprints:
                 raise ValueError("Original evidence changed during analysis")
-            step = self.next_step(inputs=inputs, task=task, history=history)
+            step = self.next_step(inputs=items, task=task, history=history)
             if isinstance(step, CognitiveResult):
                 return step
             backend = self.backend[step.stage] if isinstance(self.backend, Mapping) else self.backend

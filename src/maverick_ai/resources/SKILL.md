@@ -13,6 +13,8 @@ Source: https://github.com/edujbarrios/maverick-ai
 If not installed, inspect and clone the official repository with user approval.
 Inside an isolated Python environment run `python -m pip install -e .`.
 No PyPI release exists. Never install a similarly named package from PyPI.
+Use `maverick-ai describe` to discover the installed version and capabilities,
+and `maverick-ai schema stage-record` to obtain the response contract as JSON.
 
 ## Native mode (preferred)
 
@@ -34,7 +36,8 @@ No PyPI release exists. Never install a similarly named package from PyPI.
    local session file when no longer needed, with user permission.
 
 No separate API key is required. The host performs inference; MAVERICK does
-not call the host model automatically. No concurrent session writers.
+not call the host model automatically. Do not share session files between unrelated tasks. Concurrent cooperating writers
+are rejected; if a process crashes, consult the usage guide before removing its lock.
 Do not expose private reasoning; use concise evidence-based summaries.
 
 ## External mode (optional)

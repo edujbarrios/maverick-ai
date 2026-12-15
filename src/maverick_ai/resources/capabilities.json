@@ -26,7 +26,9 @@
     "refinement",
     "uncertainty_handling",
     "structured_evidence_references",
-    "local_sessions"
+    "local_sessions",
+    "offline_capability_discovery",
+    "json_schema"
   ],
   "rounds": {
     "default": 1,
@@ -52,7 +54,9 @@
     "skill": "skills/maverick-ai/SKILL.md",
     "stateless_cli": "maverick-ai next",
     "skill_installer": "maverick-ai install-skill",
-    "mcp": "maverick-ai-mcp (optional local stdio)"
+    "mcp": "maverick-ai-mcp (optional local stdio)",
+    "discovery": "maverick-ai describe",
+    "response_schema": "maverick-ai schema stage-record / stage-output"
   },
   "network": {
     "native": false,
@@ -62,7 +66,8 @@
     "host must inspect evidence in native mode",
     "no native audio, video or PDF ingestion",
     "no guarantee of factual correctness",
-    "not a standard agent-discovery manifest"
+    "not a standard agent-discovery manifest",
+    "static schema validates structure; runtime also validates evidence and stage order"
   ],
   "limits": {
     "rounds": 3,
@@ -70,6 +75,8 @@
     "text_characters": 100000,
     "image_bytes": 20971520,
     "total_image_bytes": 41943040,
-    "image_pixels": 25000000
+    "image_pixels": 25000000,
+    "session_json_bytes": 8388608,
+    "stage_json_characters": 1000000
   }
 }
