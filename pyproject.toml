@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maverick-ai"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Lightweight cognitive processing for AI agents: image analysis, text analysis and multimodal reasoning."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -35,6 +35,8 @@ maverick-ai-mcp = "maverick_ai.mcp_server:main"
 Repository = "https://github.com/edujbarrios/maverick-ai"
 Issues = "https://github.com/edujbarrios/maverick-ai/issues"
 Research = "https://github.com/edujbarrios/maverick-oss"
+Documentation = "https://github.com/edujbarrios/maverick-ai#readme"
+Changelog = "https://github.com/edujbarrios/maverick-ai/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -10,9 +10,11 @@ Source: https://github.com/edujbarrios/maverick-ai
 
 ## Setup
 
-If not installed, inspect and clone the official repository with user approval.
-Inside an isolated Python environment run `python -m pip install -e .`.
-No PyPI release exists. Never install a similarly named package from PyPI.
+If not installed, with user approval use an isolated Python environment and run
+`python -m pip install maverick-ai` from the official PyPI project:
+https://pypi.org/project/maverick-ai/. Verify its repository metadata matches the
+source above. For source development, clone the official repository and run
+`python -m pip install -e .`.
 Use `maverick-ai describe` to discover the installed version and capabilities,
 and `maverick-ai schema stage-record` to obtain the response contract as JSON.
 
@@ -43,7 +45,7 @@ Do not expose private reasoning; use concise evidence-based summaries.
 ## External mode (optional)
 
 Only with authorization to send evidence to a chosen endpoint:
-`python -m pip install -e ".[openai]"`, configure credentials via environment,
+`python -m pip install "maverick-ai[openai]"`, configure credentials via environment,
 then `maverick-ai analyze --task "Analyze evidence" --image image.png --model MODEL`.
 Never send confidential material to an unauthorized provider.
 

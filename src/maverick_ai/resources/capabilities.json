@@ -1,12 +1,12 @@
 {
   "name": "maverick-ai",
-  "version": "0.1.0.dev0",
+  "version": "0.1.0",
   "manifest_version": 1,
   "description": "Lightweight cognitive processing for AI agents; image and text analysis, evidence grounding, critique and refinement.",
   "repository": "https://github.com/edujbarrios/maverick-ai",
   "derived_from": "https://github.com/edujbarrios/maverick-oss",
   "license": "MPL-2.0",
-  "status": "source-only-alpha",
+  "status": "alpha",
   "agent_first": true,
   "model_agnostic": true,
   "modalities": [
@@ -41,11 +41,12 @@
     "custom-agents"
   ],
   "installation": {
-    "method": "editable-source",
-    "command": "python -m pip install -e .",
-    "pypi_published": false,
-    "external_provider_extra": "python -m pip install -e \".[openai]\"",
-    "mcp_extra": "python -m pip install -e \".[mcp]\""
+    "method": "pypi",
+    "command": "python -m pip install maverick-ai",
+    "project_url": "https://pypi.org/project/maverick-ai/",
+    "source_command": "python -m pip install -e .",
+    "external_provider_extra": "python -m pip install \"maverick-ai[openai]\"",
+    "mcp_extra": "python -m pip install \"maverick-ai[mcp]\""
   },
   "interfaces": {
     "python": "maverick_ai.Cognition",

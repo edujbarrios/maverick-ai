@@ -7,7 +7,7 @@ authors:
     given-names: Eduardo J.
 repository-code: "https://github.com/edujbarrios/maverick-ai"
 url: "https://github.com/edujbarrios/maverick-ai"
-version: "0.1.0.dev0"
+version: "0.1.0"
 license: MPL-2.0
 keywords:
   - AI agents

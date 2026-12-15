@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 0.1.0.dev0
+## 0.1.0 — initial alpha
 
 - Four-role multimodal cognitive loop with configurable backends.
 - Local native sessions, input fingerprints and structured stage output.
@@ -10,4 +10,5 @@
 - Offline capability discovery and JSON Schema commands for agents.
 - Atomic bounded session writes, exclusive writer locks and stricter provider completion checks.
 - Repeated benchmark trials and aggregate metrics; expanded offline cases.
-- Cross-platform CI and dependency vulnerability audit; no PyPI release.
+- Cross-platform CI and dependency vulnerability audit.
+- Initial distribution prepared for PyPI via Trusted Publishing.

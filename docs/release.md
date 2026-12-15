@@ -17,5 +17,10 @@
   environment with a reviewer; use a separate publish workflow. Do not store
   long-lived API tokens. See https://docs.pypi.org/trusted-publishers/.
 
-For now, source installation only: python -m pip install -e .
-CI builds and installs distributions strictly for validation; it never uploads.
+The separate release.yml workflow uses Trusted Publishing. Configure PyPI with
+owner edujbarrios, repository maverick-ai, workflow release.yml and environment
+pypi (or leave environment unrestricted on PyPI). CI never uploads.
+The first release is triggered only by the explicit .github/release-0.1.0 marker.
+For subsequent authorized releases update version metadata and run Release to
+PyPI manually from main, specifying the exact version. Never reuse a released
+version. Verify the public PyPI release and install it in a fresh environment.

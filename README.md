@@ -27,9 +27,15 @@ Skip simple tasks that do not benefit from multiple passes. Prefer native mode i
 
 **Agent entry points:** [SKILL.md](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md) · [capabilities.json](https://github.com/edujbarrios/maverick-ai/blob/main/capabilities.json) · [llms.txt](https://github.com/edujbarrios/maverick-ai/blob/main/llms.txt) · [AGENTS.md](https://github.com/edujbarrios/maverick-ai/blob/main/AGENTS.md)
 
-## Install from source
+## Install
 
-Development alpha; not published on PyPI. With permission, inspect the repository and install in an isolated Python 3.10+ environment:
+Experimental alpha (Python 3.10+). With permission, install the official release in an isolated environment from [PyPI](https://pypi.org/project/maverick-ai/):
+
+```bash
+python -m pip install maverick-ai
+```
+
+For source development or if the first release is not yet available:
 
 ```bash
 git clone https://github.com/edujbarrios/maverick-ai.git
@@ -71,7 +77,7 @@ Perform each returned role with your own model, submit the actual JSON stage rec
 ## Python API (optional external model)
 
 ```bash
-python -m pip install -e ".[openai]"
+python -m pip install "maverick-ai[openai]"
 ```
 
 ```python

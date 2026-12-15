@@ -14,5 +14,5 @@ tests. For empirical claims, compare to single-pass and token/compute-matched
 baselines and report quality, latency, cost and uncertainty. Update agent
 documentation and the manifest if behavior changes.
 
-Contributions are subject to MPL-2.0. No package-index publication or automated
-publishing workflow is authorized until the maintainer explicitly approves.
+Contributions are subject to MPL-2.0. New releases require explicit maintainer approval. Use the existing Trusted
+Publishing workflow only for authorized versioned releases.

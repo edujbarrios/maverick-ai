@@ -1,4 +1,12 @@
-## Quick start (editable install)
+## Quick start
+
+Install the official alpha from PyPI in an isolated Python environment:
+
+```bash
+python -m pip install maverick-ai
+```
+
+### Editable source installation
 
 Requires Python 3.10 or later. Use an isolated environment.
 
@@ -11,7 +19,7 @@ python -m pip install -e .
 maverick-ai --help
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Pillow is used for validating local images; no model SDK is required in native mode. The editable install is not a PyPI release.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Pillow is used for validating local images; no model SDK is required in native mode. Use the editable install for development.
 
 ### Native agent mode — no separate model API key
 
@@ -50,10 +58,10 @@ The CLI does not access the host model automatically. The host agent must perfor
 
 ### External model mode — Python API
 
-Install the optional provider adapter in editable mode:
+Install the optional provider adapter:
 
 ```bash
-python -m pip install -e ".[openai]"
+python -m pip install "maverick-ai[openai]"
 ```
 
 Set `OPENAI_API_KEY` securely in your environment; optionally configure `OPENAI_BASE_URL` for an OpenAI-compatible endpoint. Choose a model that supports the input modalities. Never commit credentials.
@@ -108,7 +116,7 @@ These commands work offline and output JSON. A stage-record schema is intended f
 
 ## Skill installer
 
-From the target workspace with the editable environment active:
+From the target workspace with the Python environment active:
 ```bash
 maverick-ai install-skill --agent codex
 # or --agent claude-code / --agent gemini
@@ -119,8 +127,8 @@ Use --workspace PATH to select a different existing workspace. The command refus
 ## Optional MCP (local stdio)
 
 ```bash
-python -m pip install -e ".[mcp]"
+python -m pip install "maverick-ai[mcp]"
 maverick-ai-mcp
 ```
 
-Configure the host to launch the executable from the editable environment over stdio. The maverick_next tool takes task, inputs (objects with kind=text or image and value=text or authorized local path), optional history and rounds. It returns stage requests or results. The host performs inference and manages history. The OpenAIBackend adapter exposes last_usage (provider-reported token counts for the last request, or None). Do not expose this server remotely or grant it unauthorized file access. No external model calls are made. This is a generic MCP integration, not a verified integration with every named agent.
+Configure the host to launch the executable from the Python environment over stdio. The maverick_next tool takes task, inputs (objects with kind=text or image and value=text or authorized local path), optional history and rounds. It returns stage requests or results. The host performs inference and manages history. The OpenAIBackend adapter exposes last_usage (provider-reported token counts for the last request, or None). Do not expose this server remotely or grant it unauthorized file access. No external model calls are made. This is a generic MCP integration, not a verified integration with every named agent.

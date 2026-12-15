@@ -1,0 +1,85 @@
+name: Release to PyPI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/release-0.1.0"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version in pyproject.toml (maintainer-approved)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pypi-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify authorized version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version || '0.1.0' }}
+        run: |
+          python - <<'PY'
+          import os, tomllib
+          from pathlib import Path
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          assert project["name"] == "maverick-ai"
+          assert project["version"] == os.environ["REQUESTED_VERSION"], "Version mismatch"
+          PY
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check src tests benchmarks examples
+      - run: mypy src/maverick_ai
+      - run: python -m unittest discover -s tests -v
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Smoke-test wheel and sdist outside checkout
+        run: |
+          for artifact in "$PWD"/dist/*; do
+            envdir=$(mktemp -d)
+            python -m venv "$envdir/venv"
+            "$envdir/venv/bin/python" -m pip install "$artifact"
+            (cd "$envdir" && "$envdir/venv/bin/maverick-ai" describe && "$envdir/venv/bin/maverick-ai" install-skill --agent codex && "$envdir/venv/bin/maverick-ai" start --session test.json --text report --task Analyze)
+            rm -rf "$envdir"
+          done
+      - name: Audit resolved runtime dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install ".[openai,mcp]"
+          "$RUNNER_TEMP/audit/bin/python" -m pip check
+          "$RUNNER_TEMP/audit/bin/python" -m pip uninstall -y maverick-ai
+          "$RUNNER_TEMP/audit/bin/python" -m pip install "pip-audit>=2.9,<3"
+          "$RUNNER_TEMP/audit/bin/python" -m pip_audit --local --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/maverick-ai/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

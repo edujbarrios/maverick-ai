@@ -78,7 +78,7 @@ jobs:
         run: |
           python -m pip install -e ".[openai,mcp]"
           python -m pip check
-          # The project is unpublished. Audit its resolved dependencies, not its local name.
+          # Audit resolved dependencies separately from the local project.
           python -m pip uninstall -y maverick-ai
           python -m pip install "pip-audit>=2.9,<3"
           python -m pip_audit --local --strict
