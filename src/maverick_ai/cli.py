@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core import Cognition, CognitiveResult, Evidence, MAX_TEXT_CHARS
+from .core import Cognition, CognitiveResult, Evidence, MAX_TEXT_CHARS, MAX_INPUTS, strict_json_loads
 from .providers import OpenAIBackend
 from .discovery import SCHEMA_NAMES, capabilities, schema
 from .session import MAX_JSON_BYTES, advance, current, load_json, start
@@ -17,9 +17,13 @@ from .skills import DESTINATIONS, install_skill
 
 
 def _inputs(args):
+    if len(args.text) + len(args.text_file) + len(args.image) > MAX_INPUTS:
+        raise ValueError("Too many inputs")
     inputs = [Evidence.text(t) for t in args.text]
     for path in args.text_file:
-        with path.open("r", encoding="utf-8") as stream:
+        if not path.is_file():
+            raise ValueError("Text input must be a regular file")
+        with path.open("r", encoding="utf-8-sig") as stream:
             inputs.append(Evidence.text(stream.read(MAX_TEXT_CHARS + 1)))
     inputs += [Evidence.image(p) for p in args.image]
     return inputs
@@ -30,7 +34,7 @@ def _read_json(value):
         raw = sys.stdin.read(MAX_JSON_BYTES + 1)
         if len(raw.encode("utf-8")) > MAX_JSON_BYTES:
             raise ValueError("JSON exceeds 8 MiB")
-        return json.loads(raw)
+        return strict_json_loads(raw)
     return load_json(Path(value))
 
 
@@ -69,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command in ("describe", "schema"):
-            print(json.dumps(capabilities() if args.command == "describe" else schema(args.name), ensure_ascii=False))
+            print(json.dumps(capabilities() if args.command == "describe" else schema(args.name), ensure_ascii=True))
             return 0
         if args.command == "install-skill":
             path = install_skill(args.agent, args.workspace)
@@ -95,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
                                     max_tokens=args.max_tokens, timeout=args.timeout)
             value = Cognition(backend, rounds=args.rounds).process(inputs=_inputs(args), task=args.task)
         kind = "result" if isinstance(value, CognitiveResult) else "stage"
-        print(json.dumps({"type": kind, **value.to_dict()}, ensure_ascii=False))
+        print(json.dumps({"type": kind, **value.to_dict()}, ensure_ascii=True))
         return 0
     except Exception as exc:
         # Never echo provider payloads, keys or untrusted data into diagnostics.

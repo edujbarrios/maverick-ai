@@ -23,12 +23,13 @@ class OpenAIBackend:
                  max_tokens: int = 1500, json_mode: bool = True) -> None:
         if (not isinstance(model, str) or not model.strip()
                 or type(max_tokens) is not int or max_tokens < 1
+                or isinstance(timeout, bool) or not isinstance(timeout, (int, float))
                 or not math.isfinite(timeout) or timeout <= 0):
             raise ValueError("Provide a model and positive timeout/max_tokens")
         try:
             from openai import OpenAI
         except ImportError as exc:
-            raise RuntimeError('Install the editable provider extra: pip install -e ".[openai]"') from exc
+            raise RuntimeError('Install the provider extra: pip install "maverick-ai[openai]"') from exc
         self.client = OpenAI(api_key=api_key, base_url=base_url,
                              timeout=timeout, max_retries=0)
         self.model = model
@@ -76,7 +77,10 @@ class OpenAIBackend:
         choice = response.choices[0]
         if getattr(choice, "finish_reason", None) in ("length", "content_filter", "tool_calls", "function_call"):
             raise ValueError("Provider did not finish a complete cognitive response")
-        output = choice.message.content
-        if not output:
+        message = getattr(choice, "message", None)
+        if getattr(message, "refusal", None):
+            raise ValueError("Provider refused the cognitive response")
+        output = getattr(message, "content", None)
+        if not isinstance(output, str) or not output.strip():
             raise ValueError("Provider returned no stage content")
         return output

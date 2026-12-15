@@ -7,7 +7,7 @@ import json
 from io import BytesIO
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Callable, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from .prompts import COMMON, PROMPTS, STAGES
 
@@ -23,11 +23,37 @@ MAX_TASK_CHARS = 10_000
 MAX_STAGE_JSON_CHARS = 1_000_000
 
 
+def strict_json_loads(raw: str | bytes) -> Any:
+    """Reject ambiguous JSON rather than silently accepting duplicate keys."""
+    def object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    def reject_constant(value: str) -> Any:
+        raise ValueError("Non-finite JSON constant")
+
+    try:
+        return json.loads(raw, object_pairs_hook=object_pairs, parse_constant=reject_constant)
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds supported limits") from exc
+
+
+def validate_unicode(value: str) -> None:
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise ValueError("Text contains invalid Unicode") from exc
+
+
 def read_image(path: Path) -> bytes:
     from PIL import Image, UnidentifiedImageError
 
-    if not path.is_file():
-        raise ValueError('Image must be a regular local file')
+    if path.suffix.lower() not in IMAGE_TYPES or not path.is_file():
+        raise ValueError("Image must be a local PNG, JPEG or WebP file")
     with path.open('rb') as stream:
         data = stream.read(MAX_IMAGE_BYTES + 1)
     if not 0 < len(data) <= MAX_IMAGE_BYTES:
@@ -59,6 +85,7 @@ class Evidence:
     def __post_init__(self) -> None:
         if not isinstance(self.value, str) or not self.value.strip():
             raise ValueError("Evidence must contain a non-empty string")
+        validate_unicode(self.value)
         if self.kind == "image":
             path = Path(self.value).expanduser().resolve()
             if path.suffix.lower() not in IMAGE_TYPES or not path.is_file():
@@ -98,6 +125,7 @@ class StageOutput:
     def __post_init__(self) -> None:
         if not isinstance(self.content, str) or not self.content.strip():
             raise ValueError("Stage content must be non-empty text")
+        validate_unicode(self.content)
         if len(self.content) > MAX_OUTPUT_CHARS:
             raise ValueError("Stage content exceeds limit")
         for field in ("uncertainties", "observations", "inferences", "contradictions", "unsupported_claims"):
@@ -106,6 +134,8 @@ class StageOutput:
                 isinstance(item, str) and item.strip() and len(item) <= 2000 for item in values
             ):
                 raise ValueError(f"{field} must contain at most 100 non-empty strings")
+            for item in values:
+                validate_unicode(item)
             object.__setattr__(self, field, tuple(values))
         if not isinstance(self.evidence_refs, (tuple, list)) or not all(
             type(item) is int and 1 <= item <= MAX_INPUTS for item in self.evidence_refs
@@ -123,7 +153,7 @@ class StageOutput:
             return raw
         if isinstance(raw, str) and len(raw) > MAX_STAGE_JSON_CHARS:
             raise ValueError("Stage JSON exceeds size limit")
-        data = json.loads(raw) if isinstance(raw, str) else raw
+        data = strict_json_loads(raw) if isinstance(raw, str) else raw
         required = {"content", "uncertainties"}
         optional = {"observations", "inferences", "evidence_refs", "contradictions", "unsupported_claims"}
         if not isinstance(data, Mapping) or not required <= set(data) or set(data) - required - optional:
@@ -202,6 +232,7 @@ class Cognition:
             raise ValueError("Provide at least one Evidence item")
         if not isinstance(task, str) or not task.strip():
             raise ValueError("Provide a non-empty task")
+        validate_unicode(task)
         if len(items) > MAX_INPUTS or len(task) > MAX_TASK_CHARS:
             raise ValueError("Too many inputs or task exceeds 10,000 characters")
         if sum(len(item.value) for item in items if item.kind == "text") > MAX_TEXT_CHARS:

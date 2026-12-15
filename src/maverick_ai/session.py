@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Iterator
 
-from .core import Cognition, CognitiveResult, Evidence, StageOutput, MAX_INPUTS
+from .core import Cognition, CognitiveResult, Evidence, StageOutput, MAX_INPUTS, strict_json_loads
 
 MAX_JSON_BYTES = 8 * 1024 * 1024
 
@@ -22,7 +22,7 @@ def load_json(path: Path) -> Any:
         raw = stream.read(MAX_JSON_BYTES + 1)
     if len(raw) > MAX_JSON_BYTES:
         raise ValueError("JSON file exceeds 8 MiB")
-    return json.loads(raw)
+    return strict_json_loads(raw)
 
 
 def _encode(state: dict) -> bytes:
@@ -88,6 +88,8 @@ def _request(state: dict):
             or not 1 <= len(state["inputs"]) <= MAX_INPUTS
             or not isinstance(state["history"], list)):
         raise ValueError("Invalid session schema")
+    if not all(isinstance(item, dict) and set(item) == {"kind", "value"} for item in state["inputs"]):
+        raise ValueError("Invalid session evidence")
     inputs = [Evidence(**item) for item in state["inputs"]]
     if [item.fingerprint() for item in inputs] != state["fingerprints"]:
         raise ValueError("Original evidence changed; start a new session")
