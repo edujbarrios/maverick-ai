@@ -137,14 +137,14 @@ MAVERICK AI extends the four-role, reference-free pipeline from [maverick-oss](h
 
 The critique and refinement roles are engineering mechanisms inspired by this interaction, not a claim that human perception consists of four discrete agents or that these studies establish the efficacy of a specific LLM pipeline. Text processing is an analogous computational extension, not a direct conclusion of the visual perception studies.
 
-Modern vision-language models also have limitations. Yamada et al. (2024) investigate concept association biases, and Kamath et al. (2023) investigate spatial reasoning limitations in vision-language models. These motivate checking relations and assumptions against the input rather than treating fluent descriptions as ground truth. Repeated inference can reproduce or amplify errors: the critic is not an independent oracle. Improvements must be measured against single-pass and compute-matched baselines.
+Modern vision-language models also have limitations. Tang, Yamada et al. (2023) investigate concept association biases, and Kamath et al. (2023) investigate spatial reasoning limitations in vision-language models. These motivate checking relations and assumptions against the input rather than treating fluent descriptions as ground truth. Repeated inference can reproduce or amplify errors: the critic is not an independent oracle. Improvements must be measured against single-pass and compute-matched baselines.
 
 ### References inherited from maverick-oss
 
 1. Henderson, J. M., & Hollingworth, A. (1999). High-level scene perception. *Annual Review of Psychology*, 50, 243–271. [DOI](https://doi.org/10.1146/annurev.psych.50.1.243).
 2. Palmer, S. E. (1999). *Vision Science: Photons to Phenomenology*. MIT Press. [Publisher](https://mitpress.mit.edu/9780262161831/vision-science/).
-3. Yamada et al. (2024). Research on concept association bias in vision-language models. [arXiv:2212.12043](https://doi.org/10.48550/arXiv.2212.12043) (citation inherited from the original project; consult the paper for its exact scope and version).
-4. Kamath et al. (2023). Research on spatial reasoning in vision-language models. [EMNLP paper](https://doi.org/10.18653/v1/2023.emnlp-main.568).
+3. Tang, Y., Yamada, Y., Zhang, Y., & Yildirim, I. (2023). When are Lemons Purple? The Concept Association Bias of Vision-Language Models. *EMNLP 2023*. [Published paper](https://aclanthology.org/2023.emnlp-main.886/); [arXiv version cited by maverick-oss](https://doi.org/10.48550/arXiv.2212.12043).
+4. Kamath, A., Hessel, J., & Chang, K.-W. (2023). What's “up” with vision-language models? Investigating their struggle with spatial reasoning. *EMNLP 2023*. [DOI](https://doi.org/10.18653/v1/2023.emnlp-main.568).
 
 ## Agent integration and discovery
 
