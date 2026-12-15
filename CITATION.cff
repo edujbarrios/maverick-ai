@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use MAVERICK AI, please cite this software and acknowledge the original maverick-oss research."
+title: "MAVERICK AI: Lightweight Cognitive Processing for Multimodal AI Agents"
+type: software
+authors:
+  - family-names: Barrios
+    given-names: Eduardo J.
+repository-code: "https://github.com/edujbarrios/maverick-ai"
+url: "https://github.com/edujbarrios/maverick-ai"
+version: "0.1.0.dev0"
+license: MPL-2.0
+keywords:
+  - AI agents
+  - multimodal reasoning
+  - cognition
+  - visual perception
+  - evidence grounding
+references:
+  - type: software
+    title: "maverick-oss: A Reference-Free Multi-Agent Pipeline for Image Description with Vision-Language Models"
+    authors:
+      - family-names: Barrios
+        given-names: Eduardo J.
+    year: 2026
+    repository-code: "https://github.com/edujbarrios/maverick-oss"

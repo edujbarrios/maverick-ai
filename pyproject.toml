@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maverick-ai"
+version = "0.1.0.dev0"
+description = "Lightweight cognitive processing for AI agents: image analysis, text analysis and multimodal reasoning."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Eduardo J. Barrios"}]
+keywords = ["ai-agents", "agent-skills", "agentic-ai", "cognition", "multimodal", "image-analysis", "text-analysis", "visual-reasoning", "evidence-grounding", "metacognition", "self-refinement", "llm", "vlm", "codex", "claude-code"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.30,<3"]
+
+[project.scripts]
+maverick-ai = "maverick_ai.cli:main"
+
+[project.urls]
+Repository = "https://github.com/edujbarrios/maverick-ai"
+Issues = "https://github.com/edujbarrios/maverick-ai/issues"
+Research = "https://github.com/edujbarrios/maverick-oss"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maverick_ai = ["py.typed"]

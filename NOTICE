@@ -1,0 +1,11 @@
+MAVERICK AI
+Copyright (c) 2026 Eduardo J. Barrios.
+SPDX-License-Identifier: MPL-2.0
+
+A standalone extension of the public, reference-free maverick-oss research
+framework by Eduardo J. Barrios:
+https://github.com/edujbarrios/maverick-oss
+
+This project does not include unpublished MAVERICK components, reference-based
+validation modules or proprietary evaluation metrics. See LICENSE for the
+Mozilla Public License 2.0 terms.

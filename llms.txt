@@ -1,0 +1,13 @@
+# MAVERICK AI
+
+> Agent-first, lightweight, cognitive-inspired processing of image and text evidence via perception, interpretation, critique and refinement.
+
+Source-only alpha. Clone the official repository and use python -m pip install -e . after inspection and authorization. No PyPI release. Native handoff requires no separate API key; optional external provider sends evidence to a configured endpoint.
+
+## Documentation
+
+- [README](https://github.com/edujbarrios/maverick-ai/blob/main/README.md): overview, installation, architecture, examples, scientific references and limits.
+- [Agent skill](https://github.com/edujbarrios/maverick-ai/blob/main/skills/maverick-ai/SKILL.md): when and how to invoke the library.
+- [Capabilities](https://github.com/edujbarrios/maverick-ai/blob/main/capabilities.json): machine-readable metadata.
+- [Agent instructions](https://github.com/edujbarrios/maverick-ai/blob/main/AGENTS.md): integration and maintenance guidance.
+- [Original research](https://github.com/edujbarrios/maverick-oss): reference-free visual reasoning framework.
