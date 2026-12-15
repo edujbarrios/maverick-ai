@@ -32,3 +32,17 @@ class ProviderTests(unittest.TestCase):
                 self.assertNotIn(str(image), json.dumps(messages))
                 self.assertEqual(result.output, "ok")
                 self.assertEqual(backend.last_usage, {"prompt_tokens": 20, "completion_tokens": 5, "total_tokens": 25})
+
+    def test_incomplete_provider_response_rejected(self):
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=Mock())))
+        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=Mock(return_value=client))}):
+            backend = OpenAIBackend("test", api_key="test-key")
+            request = Cognition().next_step(inputs=[Evidence.text("report")], task="Analyze")
+            for choices in ([], [SimpleNamespace(finish_reason="length",
+                    message=SimpleNamespace(content='{"content":"partial","uncertainties":[]}'))]):
+                client.chat.completions.create.return_value = SimpleNamespace(choices=choices)
+                with self.assertRaises(ValueError):
+                    backend(request)
+            for timeout in (float("nan"), float("inf"), 0):
+                with self.assertRaises(ValueError):
+                    OpenAIBackend("test", timeout=timeout)

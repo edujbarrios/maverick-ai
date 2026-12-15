@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import tempfile
 import time
@@ -56,7 +57,7 @@ def main():
     if not 1 <= args.repeats <= 10:
         parser.error("--repeats must be between 1 and 10")
     rates = (args.input_usd_per_million, args.output_usd_per_million)
-    if (rates[0] is None) != (rates[1] is None) or any(r is not None and r < 0 for r in rates):
+    if (rates[0] is None) != (rates[1] is None) or any(r is not None and (not math.isfinite(r) or r < 0) for r in rates):
         parser.error("Provide both non-negative token prices, or neither")
     with tempfile.TemporaryDirectory() as directory:
         cases = fixtures(Path(directory))

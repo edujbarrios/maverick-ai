@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Iterator
 
-from .core import Cognition, CognitiveResult, Evidence, StageOutput
+from .core import Cognition, CognitiveResult, Evidence, StageOutput, MAX_INPUTS
 
 MAX_JSON_BYTES = 8 * 1024 * 1024
 
@@ -85,6 +85,7 @@ def _request(state: dict):
             or type(state.get("schema_version")) is not int
             or state["schema_version"] != 1
             or not isinstance(state["inputs"], list)
+            or not 1 <= len(state["inputs"]) <= MAX_INPUTS
             or not isinstance(state["history"], list)):
         raise ValueError("Invalid session schema")
     inputs = [Evidence(**item) for item in state["inputs"]]

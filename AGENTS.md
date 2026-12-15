@@ -5,6 +5,7 @@ images, text or both. Use it when evidence-grounded interpretation, critique
 and refinement are worthwhile; avoid unnecessary model calls for simple tasks.
 
 - Read [the skill](skills/maverick-ai/SKILL.md) and [README](README.md).
+  Discover the installed contract with `maverick-ai describe` and `maverick-ai schema stage-record`.
 - Current installation is source-only: clone the official repository, inspect it,
   create an isolated environment, and run `python -m pip install -e .` with
   permission. Do not install an identically named PyPI package or publish a release.
@@ -18,7 +19,7 @@ and refinement are worthwhile; avoid unnecessary model calls for simple tasks.
 
 Keep the four-role core small, dependency-light and provider-independent.
 Maintain Python 3.10+ compatibility and offline tests. Run
-`python -m unittest discover -s tests -v` after editable installation.
+`python -m unittest discover -s tests -v` after `python -m pip install -e ".[dev]"`.
 Update CLI/API examples and keep root and packaged skill/manifest copies identical.
 Retain MPL-2.0 notices and attribution to maverick-oss. Do not add a publishing
 workflow or publish to PyPI without the maintainer's explicit authorization.

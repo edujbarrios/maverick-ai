@@ -5,7 +5,7 @@ with reproducible examples and user authorization. Do not submit private data,
 credentials or unpublished research components.
 
 Use Python 3.10+, an isolated environment and editable installation:
-`python -m pip install -e .`. Run
+`python -m pip install -e ".[dev]"`. Run
 `python -m unittest discover -s tests -v`.
 
 Keep the core dependency-light; Pillow validates images; place provider-specific dependencies in extras.
